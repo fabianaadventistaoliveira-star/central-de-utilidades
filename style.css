@@ -213,7 +213,18 @@ body {
   line-height: 1.5;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
+  .hero-illustration {
+    position: static;
+    justify-content: center;
+    margin-top: 20px;
+    transform: none;
+  }
+
+  .hero-illustration span:first-child {
+    font-size: 5rem;
+  }
+
   .tools {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -236,10 +247,38 @@ body {
   }
 
   .hero {
-    padding: 28px 24px;
+    padding: 24px 20px;
+  }
+
+  .hero > p:not(.eyebrow) {
+    margin: 16px 0 20px;
+    font-size: 1rem;
+  }
+
+  .hero-illustration span:first-child {
+    font-size: 3.5rem;
+  }
+
+  .hero-illustration span:last-child {
+    margin-top: 32px;
+    font-size: 1.5rem;
+  }
+
+  .primary-button {
+    width: 100%;
   }
 
   .tools {
     grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .tool-card {
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .tool-card h2 {
+    margin-top: 18px;
   }
 }
