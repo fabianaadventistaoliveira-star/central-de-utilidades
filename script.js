@@ -152,6 +152,25 @@ function dividirDespesas() {
   );
 }
 
+function executarFerramenta(opcao) {
+  switch (opcao) {
+    case "1":
+      calcularDesconto();
+      break;
+    case "2":
+      calcularParcelas();
+      break;
+    case "3":
+      calcularInvestimento();
+      break;
+    case "4":
+      dividirDespesas();
+      break;
+    default:
+      alert("Opção inválida. Escolha uma opção de 1 a 4.");
+  }
+}
+
 function abrirMenuDeFerramentas() {
   let repetir = true;
 
@@ -169,26 +188,26 @@ function abrirMenuDeFerramentas() {
       return;
     }
 
-    switch (opcao.trim()) {
-      case "1":
-        calcularDesconto();
-        break;
-      case "2":
-        calcularParcelas();
-        break;
-      case "3":
-        calcularInvestimento();
-        break;
-      case "4":
-        dividirDespesas();
-        break;
-      case "0":
-        repetir = false;
-        break;
-      default:
-        alert("Opção inválida. Escolha uma opção de 0 a 4.");
+    const opcaoSelecionada = opcao.trim();
+    if (opcaoSelecionada === "0") {
+      repetir = false;
+    } else {
+      executarFerramenta(opcaoSelecionada);
     }
   } while (repetir);
 }
 
 abrirMenu.addEventListener("click", abrirMenuDeFerramentas);
+
+document.querySelectorAll(".tool-card").forEach((cartao) => {
+  cartao.addEventListener("click", () => {
+    executarFerramenta(cartao.dataset.ferramenta);
+  });
+
+  cartao.addEventListener("keydown", (evento) => {
+    if (evento.key === "Enter" || evento.key === " ") {
+      evento.preventDefault();
+      cartao.click();
+    }
+  });
+});
